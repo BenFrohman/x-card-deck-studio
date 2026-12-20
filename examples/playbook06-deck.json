@@ -1,0 +1,236 @@
+{
+  "deck": "GBK Playbook 06 - X Card Deck Studio",
+  "size": [
+    1600,
+    1050
+  ],
+  "brand": "GBK // KIRA",
+  "footer_left": "GBK PLAYBOOK 06 // KIRA",
+  "hero": "assets/kira_noir.png",
+  "theme": {
+    "bg": "#08090B",
+    "fg": "#F4F6F8",
+    "chrome": "#A6B0BD",
+    "divider": "#1E232B"
+  },
+  "cards": [
+    {
+      "slug": "cover",
+      "layout": "cover",
+      "top_right": "CAROUSEL DESIGN SYSTEM",
+      "series": "GBK PLAYBOOK 06 // KIRA",
+      "title": [
+        "X CARD DECK",
+        "STUDIO"
+      ],
+      "accent_lines": [
+        1
+      ],
+      "title_size": 104,
+      "subtitle": "One JSON spec to 5 crisp 1600×1050 X carousel cards with Pillow + pure-Python verification",
+      "chips": [
+        "DECK.JSON",
+        "PILLOW",
+        "PURE-PYTHON VERIFY",
+        "MIT"
+      ],
+      "hero_caption": [
+        "KIRA",
+        "GBK MASCOT"
+      ],
+      "footer_right": "PLAYBOOK 06 / 06"
+    },
+    {
+      "slug": "why",
+      "layout": "bullets",
+      "top_right": "WHY PROGRAMMATIC",
+      "eyebrow": "01 / WHY PROGRAMMATIC CARDS BEAT MANUAL DESIGN",
+      "title": "Same deck, every render, zero drift.",
+      "items": [
+        {
+          "title": "Deterministic 1600×1050 framing",
+          "body": "Every card lands at the exact X carousel size, with the same margins, grid, and safe zones."
+        },
+        {
+          "title": "Zero Figma drift",
+          "body": "No nudging layers by hand. Change the spec once and every card re-renders identically."
+        },
+        {
+          "title": "Diffable deck.json",
+          "body": "Card copy lives in plain JSON, so every wording change shows up in git review."
+        },
+        {
+          "title": "Live test badges baked in",
+          "body": "Verified counts and results are written into the deck, never typed from memory."
+        }
+      ],
+      "aside": {
+        "blocks": [
+          {
+            "label": "MANUAL DESIGN",
+            "lines": [
+              "Resize by eye",
+              "Copy drifts between cards",
+              "Re-export every tweak"
+            ]
+          },
+          {
+            "label": "DECK STUDIO",
+            "highlight": true,
+            "value": "1600×1050",
+            "lines": [
+              "One spec, five cards",
+              "Locked framing",
+              "Verified by CI"
+            ]
+          }
+        ]
+      },
+      "footer_right": "scripts/deck_studio.py"
+    },
+    {
+      "slug": "spec",
+      "layout": "grid",
+      "top_right": "DECLARATIVE SPEC",
+      "eyebrow": "02 / ONE DECLARATIVE DECK.JSON",
+      "title": "Describe the deck. Studio draws it.",
+      "cells": [
+        {
+          "tag": "01 / COVER",
+          "title": "Cover + hero blend",
+          "body": "Title, subtitle, series tag, and a hero portrait whose edges fade seamlessly into #08090B."
+        },
+        {
+          "tag": "02 / CONTENT",
+          "title": "Bullets, grids, comparisons",
+          "body": "Numbered rule lists, 2×2 grids, and side-by-side comparisons with automatic text wrapping."
+        },
+        {
+          "tag": "03 / CODE",
+          "title": "Code + checks cards",
+          "body": "Monospace command blocks and check rows for showing commands, outputs, and verification steps."
+        },
+        {
+          "tag": "04 / THEME",
+          "title": "Theme tokens + quickstart",
+          "body": "Override bg, fg, chrome, and divider colors in JSON. The last card carries quickstart and CTA."
+        }
+      ],
+      "footer_right": "examples/playbook06-deck.json"
+    },
+    {
+      "slug": "verify",
+      "layout": "code",
+      "top_right": "ZERO-DEPENDENCY VERIFY",
+      "eyebrow": "03 / ZERO-DEPENDENCY PNG HEADER VERIFIER",
+      "title": "Read the PNG header. Trust the pixels.",
+      "columns": [
+        {
+          "label": "VERIFY",
+          "weight": 1.0,
+          "kind": "code",
+          "size": 21,
+          "lines": [
+            "$ python3 scripts/verify_deck.py cards/",
+            "",
+            "X CARD DECK VERIFIER // cards/",
+            "  [PASS] card_01_cover.png       1600x1050",
+            "  [PASS] card_02_why.png         1600x1050",
+            "  [PASS] card_03_spec.png        1600x1050",
+            "  [PASS] card_04_verify.png      1600x1050",
+            "  [PASS] card_05_quickstart.png  1600x1050",
+            "",
+            "cards: 5/5   status: PASS",
+            "# exit 0 = pass, 1 = fail"
+          ]
+        },
+        {
+          "label": "WHAT IT CHECKS",
+          "kind": "checks",
+          "items": [
+            {
+              "title": "PNG magic bytes",
+              "body": "Confirms the 8-byte PNG signature before reading anything else."
+            },
+            {
+              "title": "IHDR 1600×1050",
+              "body": "Reads width and height straight from the IHDR chunk with struct.unpack."
+            },
+            {
+              "title": "X 5 MiB upload cap",
+              "body": "Flags any card larger than 5 MiB before it reaches an upload."
+            },
+            {
+              "title": "Zero skipped CI tests",
+              "body": "Stdlib only, so CI never skips an image check for a missing library."
+            }
+          ],
+          "weight": 1.0
+        }
+      ],
+      "footer_right": "scripts/verify_deck.py"
+    },
+    {
+      "slug": "quickstart",
+      "layout": "quickstart",
+      "top_right": "QUICKSTART + SUPPORT",
+      "eyebrow": "04 / RENDER YOUR FIRST DECK IN 30 SECONDS",
+      "title": "Write the spec. Render. Verify.",
+      "blocks": [
+        {
+          "label": "RENDER + VERIFY",
+          "lines": [
+            "$ git clone https://github.com/BenFrohman/x-card-deck-studio",
+            "$ cd x-card-deck-studio",
+            "$ pip install -r requirements.txt",
+            "$ python3 scripts/deck_studio.py \\",
+            "    examples/playbook06-deck.json --out cards/",
+            "$ python3 scripts/verify_deck.py cards/"
+          ],
+          "size": 18,
+          "weight": 1.12
+        },
+        {
+          "label": "GROK BOT SKILL + TESTS",
+          "lines": [
+            "$ mkdir -p .grok/skills/x-card-deck-studio",
+            "$ cp skill/SKILL.md \\",
+            "    .grok/skills/x-card-deck-studio/",
+            "$ python3 -m unittest discover -s tests -v",
+            "# then post with x-carousel-publisher"
+          ],
+          "size": 19,
+          "weight": 0.88
+        }
+      ],
+      "stats": [
+        {
+          "k": "CARD SIZE",
+          "v": "1600×1050"
+        },
+        {
+          "k": "VERIFIER",
+          "v": "Python stdlib only"
+        },
+        {
+          "k": "UNIT TESTS",
+          "v": "36 tests passed"
+        },
+        {
+          "k": "LICENSE",
+          "v": "MIT"
+        }
+      ],
+      "cta": {
+        "label": "COMMUNITY SUPPORT",
+        "hero": "assets/kira_noir.png",
+        "lines": [
+          "Building with Grok Bot or stuck?",
+          "Follow & DM @BenFrohman on X — happy to help."
+        ]
+      },
+      "footer_left": "GBK // KIRA",
+      "footer_right": "MIT © 2026 BENJAMIN FROHMAN"
+    }
+  ]
+}
