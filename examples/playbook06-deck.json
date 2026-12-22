@@ -1,24 +1,26 @@
 {
-  "deck": "GBK Playbook 06 - X Card Deck Studio",
+  "deck": "GBS Playbook 06 - X Card Deck Studio",
   "size": [
     1600,
     1050
   ],
-  "brand": "GBK // KIRA",
-  "footer_left": "GBK PLAYBOOK 06 // KIRA",
-  "hero": "assets/kira_noir.png",
+  "brand": "GBS // SVEN",
+  "footer_left": "GBS PLAYBOOK 06 // SVEN",
+  "hero": "assets/sven_avatar.png",
   "theme": {
     "bg": "#08090B",
     "fg": "#F4F6F8",
     "chrome": "#A6B0BD",
-    "divider": "#1E232B"
+    "divider": "#1E232B",
+    "accent": "#10B981",
+    "accent_hi": "#34D399"
   },
   "cards": [
     {
       "slug": "cover",
       "layout": "cover",
       "top_right": "CAROUSEL DESIGN SYSTEM",
-      "series": "GBK PLAYBOOK 06 // KIRA",
+      "series": "GBS PLAYBOOK 06 // SVEN",
       "title": [
         "X CARD DECK",
         "STUDIO"
@@ -35,8 +37,8 @@
         "MIT"
       ],
       "hero_caption": [
-        "KIRA",
-        "GBK MASCOT"
+        "SVEN",
+        "GBS MASCOT"
       ],
       "footer_right": "PLAYBOOK 06 / 06"
     },
@@ -223,13 +225,13 @@
       ],
       "cta": {
         "label": "COMMUNITY SUPPORT",
-        "hero": "assets/kira_noir.png",
+        "hero": "assets/sven_avatar.png",
         "lines": [
-          "Building with Grok Bot or stuck?",
-          "Follow & DM @BenFrohman on X — happy to help."
+          "Questions or feedback?",
+          "Leave a reply to @Frohmanian on X or open a GitHub issue."
         ]
       },
-      "footer_left": "GBK // KIRA",
+      "footer_left": "GBS // SVEN",
       "footer_right": "MIT © 2026 BENJAMIN FROHMAN"
     }
   ]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-dependency PNG deck verifier for X carousel cards (GBK Playbook 06).
+"""Zero-dependency PNG deck verifier for X carousel cards (GBS Playbook 06).
 
 Stdlib only: reads the PNG signature and IHDR chunk with struct.unpack, so it
 runs anywhere Python 3 runs, including CI images without Pillow.

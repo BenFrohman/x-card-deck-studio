@@ -219,7 +219,7 @@ class TestCommittedCards(unittest.TestCase):
         self.assertEqual(code, 0, out + err)
 
     def test_hero_asset_vendored(self):
-        self.assertTrue(os.path.isfile(os.path.join(ROOT, "assets", "kira_noir.png")))
+        self.assertTrue(os.path.isfile(os.path.join(ROOT, "assets", "sven_avatar.png")))
 
     def test_spec_is_valid_json_with_five_cards(self):
         with open(SPEC, encoding="utf-8") as fh:

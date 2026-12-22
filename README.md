@@ -1,8 +1,8 @@
 # X Card Deck Studio
 
-**GBK Playbook 06 // Kira** — one JSON spec to 5 crisp 1600×1050 X carousel cards with Pillow + pure-Python verification.
+**GBS Playbook 06 // Sven** — one JSON spec to 5 crisp 1600×1050 X carousel cards with Pillow + pure-Python verification.
 
-The studio pairs a Pillow renderer ([scripts/deck_studio.py](scripts/deck_studio.py)) that turns a declarative `deck.json` plus an optional hero portrait into a monochrome cyber-noir 5-card deck, a **zero-dependency** deck verifier ([scripts/verify_deck.py](scripts/verify_deck.py)) that reads PNG headers with the Python standard library, a drop-in Grok Bot skill ([skill/SKILL.md](skill/SKILL.md)), and its own 5-card Kira deck ([cards/](cards/)) generated from [examples/playbook06-deck.json](examples/playbook06-deck.json).
+The studio pairs a Pillow renderer ([scripts/deck_studio.py](scripts/deck_studio.py)) that turns a declarative `deck.json` plus an optional hero portrait into a obsidian and emerald-chrome 5-card deck, a **zero-dependency** deck verifier ([scripts/verify_deck.py](scripts/verify_deck.py)) that reads PNG headers with the Python standard library, a drop-in Grok Bot skill ([skill/SKILL.md](skill/SKILL.md)), and its own 5-card Sven deck ([cards/](cards/)) generated from [examples/playbook06-deck.json](examples/playbook06-deck.json).
 
 ## Why programmatic cards
 
@@ -95,7 +95,7 @@ OK
 
 To post the deck on X, pair it with Playbook 04: cards 1–4 form the native carousel in the link-free main post, and card 5 plus the repo link go in the immediate first self-reply. Nothing is posted without explicit human confirmation.
 
-## GBK Playbook series
+## GBS Playbook series
 
 - Playbook 01 — Token-Budget Autopilot: [BenFrohman/token-budget-autopilot](https://github.com/BenFrohman/token-budget-autopilot)
 - Playbook 02 — Prototype to Shipped Repo: [BenFrohman/prototype-to-shipped-repo](https://github.com/BenFrohman/prototype-to-shipped-repo)
@@ -115,7 +115,7 @@ To post the deck on X, pair it with Playbook 04: cards 1–4 form the native car
 
 ## Community help
 
-**Building with Grok Bot or stuck? Follow & DM [@BenFrohman](https://x.com/BenFrohman) on X — happy to help.**
+**Building with Grok Bot or stuck? Questions or feedback? Leave a reply to [@Frohmanian](https://x.com/Frohmanian) on X or open a GitHub issue.**
 
 ## License
 

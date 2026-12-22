@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""X Card Deck Studio (GBK Playbook 06) - render a 5-card 1600x1050 X carousel from a deck.json spec.
+"""X Card Deck Studio (GBS Playbook 06) - render a 5-card 1600x1050 X carousel from a deck.json spec.
 
 Usage:
   python3 scripts/deck_studio.py examples/playbook06-deck.json --out cards/
@@ -34,6 +34,8 @@ DEFAULT_THEME = {
     "divider": "#1E232B",
     "panel": "#0C0E11",
     "muted": "#7C8794",
+    "accent": "#10B981",
+    "accent_hi": "#34D399",
 }
 
 LAYOUTS = ("cover", "bullets", "grid", "compare", "code", "quickstart")
@@ -275,10 +277,10 @@ def frame(ctx, d, img, top_right, footer_left, footer_right):
     # corner brackets
     L, m = 34, 30
     for (x, y, sx, sy) in ((m, m, 1, 1), (W - m, m, -1, 1), (m, H - m, 1, -1), (W - m, H - m, -1, -1)):
-        d.line([(x, y), (x + sx * L, y)], fill=ch, width=2)
-        d.line([(x, y), (x, y + sy * L)], fill=ch, width=2)
+        d.line([(x, y), (x + sx * L, y)], fill=ctx.c("accent_hi"), width=2)
+        d.line([(x, y), (x, y + sy * L)], fill=ctx.c("accent_hi"), width=2)
     mono = ctx.f("mono", "regular", 19)
-    draw_tracked(d, (84, 52), ctx.spec.get("brand", "GBK // KIRA"), mono, fg, 4)
+    draw_tracked(d, (84, 52), ctx.spec.get("brand", "GBS // SVEN"), mono, fg, 4)
     if top_right:
         draw_tracked(d, (0, 52), top_right, mono, ch, 4, anchor_right=W - 84)
     d.line([(84, H - 104), (W - 84, H - 104)], fill=dv, width=1)
@@ -363,7 +365,7 @@ def layout_cover(ctx, img, d, card):
     if series:
         mono = ctx.f("mono", "regular", 22)
         tw = tracked_w(d, series, mono, 3)
-        d.rectangle([x, y, x + tw + 44, y + 54], outline=ctx.c("chrome"), width=1)
+        d.rectangle([x, y, x + tw + 44, y + 54], outline=ctx.c("accent"), width=1)
         draw_tracked(d, (x + 22, y + 14), series, mono, ctx.c("fg"), 3)
         y += 92
     title = card.get("title", "")
@@ -607,7 +609,7 @@ def rows_count(blocks, cols):
 
 
 def layout_quickstart(ctx, img, d, card):
-    frame(ctx, d, img, card.get("top_right", ""), card.get("footer_left", ctx.spec.get("footer_left", "GBK // KIRA")),
+    frame(ctx, d, img, card.get("top_right", ""), card.get("footer_left", ctx.spec.get("footer_left", "GBS // SVEN")),
           card.get("footer_right", ""))
     y0 = heading(ctx, d, card)
     blocks = card.get("blocks", [])
@@ -664,7 +666,7 @@ def layout_quickstart(ctx, img, d, card):
             d.text((sx + 28, y + 54), vl[0], font=vf, fill=ctx.c("fg"))
         y += stats_h + gap
     if cta:
-        d.rectangle([x0, y, x1, y + cta_h], outline=ctx.c("chrome"), width=1, fill=ctx.c("panel"))
+        d.rectangle([x0, y, x1, y + cta_h], outline=ctx.c("accent"), width=1, fill=ctx.c("panel"))
         hero = cta.get("hero") or ctx.spec.get("hero")
         text_right = x1 - 40
         if hero:

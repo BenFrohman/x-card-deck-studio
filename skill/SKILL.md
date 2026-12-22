@@ -1,10 +1,10 @@
 ---
 name: x-card-deck-studio
-description: X Card Deck Studio (GBK Playbook 06 // Kira). Author a declarative deck.json, render a crisp 5-card 1600x1050 monochrome cyber-noir X carousel with scripts/deck_studio.py (Pillow), verify dimensions, card count, and the 5 MiB upload cap with the zero-dependency scripts/verify_deck.py, visually inspect every card before shipping, and hand the deck to BenFrohman/x-carousel-publisher (Playbook 04) for the 4+1 X drop. Never posts to X without explicit human confirmation.
+description: X Card Deck Studio (GBS Playbook 06 // Sven). Author a declarative deck.json, render a crisp 5-card 1600x1050 obsidian and emerald-chrome X carousel with scripts/deck_studio.py (Pillow), verify dimensions, card count, and the 5 MiB upload cap with the zero-dependency scripts/verify_deck.py, visually inspect every card before shipping, and hand the deck to BenFrohman/x-carousel-publisher (Playbook 04) for the 4+1 X drop. Never posts to X without explicit human confirmation.
 license: MIT
 ---
 
-# X Card Deck Studio (GBK Playbook 06 // Kira)
+# X Card Deck Studio (GBS Playbook 06 // Sven)
 
 One JSON spec in, five publication-grade 1600x1050 cards out, verified by a pure-Python PNG header reader.
 
@@ -15,7 +15,7 @@ Start from [examples/playbook06-deck.json](../examples/playbook06-deck.json). To
 | Key | Meaning |
 |---|---|
 | \`size\` | Must be \`[1600, 1050]\` (X carousel card size). |
-| \`brand\` | Top-left label, default \`GBK // KIRA\`. |
+| \`brand\` | Top-left label, default \`GBS // SVEN\`. |
 | \`footer_left\` | Default footer-left label for content cards. |
 | \`hero\` | Optional portrait PNG, path relative to the deck.json or repo root. |
 | \`theme\` | Optional palette override: \`bg\`, \`fg\`, \`chrome\`, \`divider\`, \`panel\`, \`muted\` (hex). Defaults: \`#08090B\`, \`#F4F6F8\`, \`#A6B0BD\`, \`#1E232B\`. |
@@ -93,4 +93,4 @@ cp skill/SKILL.md .grok/skills/x-card-deck-studio/SKILL.md
 
 ## Community help
 
-Building with Grok Bot or stuck? Follow & DM **@BenFrohman** on X - happy to help.
+Building with Grok Bot or stuck? Questions or feedback? Leave a reply to **@Frohmanian** on X or open a GitHub issue.
