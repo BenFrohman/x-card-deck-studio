@@ -2,14 +2,14 @@
 
 **GBS Playbook 06 // Sven** — one JSON spec to 5 crisp 1600×1050 X carousel cards with Pillow + pure-Python verification.
 
-The studio pairs a Pillow renderer ([scripts/deck_studio.py](scripts/deck_studio.py)) that turns a declarative `deck.json` plus an optional hero portrait into a obsidian and emerald-chrome 5-card deck, a **zero-dependency** deck verifier ([scripts/verify_deck.py](scripts/verify_deck.py)) that reads PNG headers with the Python standard library, a drop-in Grok Bot skill ([skill/SKILL.md](skill/SKILL.md)), and its own 5-card Sven deck ([cards/](cards/)) generated from [examples/playbook06-deck.json](examples/playbook06-deck.json).
+The studio pairs a Pillow renderer ([scripts/deck_studio.py](scripts/deck_studio.py)) that turns a declarative `deck.json` plus an optional hero portrait into an obsidian and emerald-chrome 5-card deck, a **zero-dependency** deck verifier ([scripts/verify_deck.py](scripts/verify_deck.py)) that reads PNG headers with the Python standard library, a drop-in Grok Bot skill ([skill/SKILL.md](skill/SKILL.md)), and its own 5-card Sven deck ([cards/](cards/)) generated from [examples/playbook06-deck.json](examples/playbook06-deck.json).
 
 ## Why programmatic cards
 
-- **Deterministic 1600×1050 framing** — every card lands at the exact X carousel size with the same margins and safe zones.
+- **Deterministic 1600×1050 framing** — every card renders at 1600×1050 with the same margins and safe zones.
 - **Zero Figma drift** — change the spec once and every card re-renders identically.
 - **Diffable `deck.json`** — card copy lives in plain JSON, so wording changes show up in git review.
-- **Live test badges baked in** — verified counts are written into the deck, never typed from memory.
+- **Repeatable summary badges** — the final card displays counts and results from the deck spec in a consistent layout; use values from a real run.
 
 ## The deck.json spec
 
@@ -68,11 +68,11 @@ status: OK
 
 $ python3 scripts/verify_deck.py cards/
 X CARD DECK VERIFIER // cards/
-  [PASS] card_01_cover.png            1600x1050   594 KiB
-  [PASS] card_02_why.png              1600x1050   120 KiB
+  [PASS] card_01_cover.png            1600x1050   517 KiB
+  [PASS] card_02_why.png              1600x1050   115 KiB
   [PASS] card_03_spec.png             1600x1050    84 KiB
-  [PASS] card_04_verify.png           1600x1050   118 KiB
-  [PASS] card_05_quickstart.png       1600x1050   129 KiB
+  [PASS] card_04_verify.png           1600x1050   121 KiB
+  [PASS] card_05_quickstart.png       1600x1050   123 KiB
 cards: 5/5   status: PASS
 
 $ python3 -m unittest discover -s tests
@@ -93,7 +93,7 @@ OK
 | 03 / Zero-dependency PNG header verifier | [cards/card_04_verify.png](cards/card_04_verify.png) |
 | 04 / Render your first deck in 30 seconds | [cards/card_05_quickstart.png](cards/card_05_quickstart.png) |
 
-To post the deck on X, pair it with Playbook 04: cards 1–4 form the native carousel in the link-free main post, and card 5 plus the repo link go in the immediate first self-reply. Nothing is posted without explicit human confirmation.
+To post the deck on X, pair it with Playbook 04: cards 1-4 form the native carousel in the main post. End the post with "MIT. On GitHub: BenFrohman/<repo>" as plain text, without a link or a self-reply. Nothing is posted without explicit human confirmation.
 
 ## GBS Playbook series
 

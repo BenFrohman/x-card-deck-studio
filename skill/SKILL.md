@@ -1,6 +1,6 @@
 ---
 name: x-card-deck-studio
-description: X Card Deck Studio (GBS Playbook 06 // Sven). Author a declarative deck.json, render a crisp 5-card 1600x1050 obsidian and emerald-chrome X carousel with scripts/deck_studio.py (Pillow), verify dimensions, card count, and the 5 MiB upload cap with the zero-dependency scripts/verify_deck.py, visually inspect every card before shipping, and hand the deck to BenFrohman/x-carousel-publisher (Playbook 04) for the 4+1 X drop. Never posts to X without explicit human confirmation.
+description: X Card Deck Studio (GBS Playbook 06 // Sven). Author a declarative deck.json, render a crisp 5-card 1600x1050 obsidian and emerald-chrome X carousel with scripts/deck_studio.py (Pillow), verify dimensions, card count, and the 5 MiB upload cap with the zero-dependency scripts/verify_deck.py, visually inspect every card before shipping, and hand the deck to BenFrohman/x-carousel-publisher (Playbook 04) for the four-card X drop. Never posts to X without explicit human confirmation.
 license: MIT
 ---
 
@@ -73,9 +73,9 @@ Open all five PNGs and check each one before shipping:
 
 If anything is off, edit the deck.json (shorten copy, adjust \`size\`, \`weight\`, or line breaks), re-render, re-verify, and inspect again.
 
-## 5. Pair with Playbook 04 for the 4+1 X drop
+## 5. Pair with Playbook 04 for the four-card X drop
 
-Use [BenFrohman/x-carousel-publisher](https://github.com/BenFrohman/x-carousel-publisher): cards 1-4 become the native carousel in the link-free main post, and card 5 plus the repo link go in the immediate first self-reply.
+Use [BenFrohman/x-carousel-publisher](https://github.com/BenFrohman/x-carousel-publisher): cards 1-4 form the native carousel in the main post. End the post with "MIT. On GitHub: BenFrohman/<repo>" as plain text, without a link or a self-reply.
 
 \`\`\`bash
 python3 scripts/x_drop.py drop.json --dry-run

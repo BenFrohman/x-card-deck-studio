@@ -40,7 +40,7 @@
         "SVEN",
         "GBS MASCOT"
       ],
-      "footer_right": "PLAYBOOK 06 / 06"
+      "footer_right": "GBS PLAYBOOK 06"
     },
     {
       "slug": "why",
@@ -51,7 +51,7 @@
       "items": [
         {
           "title": "Deterministic 1600×1050 framing",
-          "body": "Every card lands at the exact X carousel size, with the same margins, grid, and safe zones."
+          "body": "Every card renders at 1600×1050, with the same margins, grid, and safe zones."
         },
         {
           "title": "Zero Figma drift",
@@ -62,8 +62,8 @@
           "body": "Card copy lives in plain JSON, so every wording change shows up in git review."
         },
         {
-          "title": "Live test badges baked in",
-          "body": "Verified counts and results are written into the deck, never typed from memory."
+          "title": "Repeatable summary badges",
+          "body": "Show results from a real run as badges on the final card."
         }
       ],
       "aside": {
@@ -125,7 +125,7 @@
       "layout": "code",
       "top_right": "ZERO-DEPENDENCY VERIFY",
       "eyebrow": "03 / ZERO-DEPENDENCY PNG HEADER VERIFIER",
-      "title": "Read the PNG header. Trust the pixels.",
+      "title": "Check the size and count before uploading.",
       "columns": [
         {
           "label": "VERIFY",
