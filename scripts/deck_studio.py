@@ -440,12 +440,25 @@ def layout_bullets(ctx, img, d, card):
         d.text((x0 + 30, ry + rh / 2 - 34), num, font=num_font, fill=ctx.c("chrome"))
         tx = x0 + 130
         tw = x1 - tx - 30
-        tf, tl, _ = fit_text(ctx, d, it.get("title", ""), "sans", "semibold", 32, tw, 1)
-        bf, bl, _ = fit_text(ctx, d, it.get("body", ""), "sans", "regular", 25, tw, 2)
-        th, bh_ = line_h(tf, 1.15), line_h(bf, 1.3)
-        total = th + 8 + bh_ * len(bl)
+        title_size, body_size = 30, 24
+        while True:
+            tf = ctx.f("sans", "semibold", title_size)
+            bf = ctx.f("sans", "regular", body_size)
+            tl = wrap(d, it.get("title", ""), tf, tw)
+            bl = wrap(d, it.get("body", ""), bf, tw)
+            th, bh_ = line_h(tf, 1.1), line_h(bf, 1.15)
+            total = th + 6 + bh_ * len(bl)
+            fits = (len(tl) <= 1 and len(bl) <= 2 and total <= rh - 20
+                    and all(text_w(d, l, tf) <= tw for l in tl)
+                    and all(text_w(d, l, bf) <= tw for l in bl))
+            if fits or (title_size <= 20 and body_size <= 15):
+                if not fits:
+                    ctx.warn("bullet item %d overflow" % (i + 1))
+                break
+            title_size = max(20, title_size - 1)
+            body_size = max(15, body_size - 1)
         yy = ry + (rh - total) / 2
-        yy = draw_lines(d, (tx, yy), tl, tf, ctx.c("fg"), th) + 8
+        yy = draw_lines(d, (tx, yy), tl, tf, ctx.c("fg"), th) + 6
         draw_lines(d, (tx, yy), bl, bf, ctx.c("chrome"), bh_)
     if aside:
         ax0, ax1 = 990, W - 84
